@@ -1,0 +1,20 @@
+11:33;Prise de service
+11:36;Vérification prise de service
+11:36;Transfert Téléphone 10;Activation du mode ronde
+21:00;Fermeture du portail
+21:05;Départ de ronde;Circuit Fermeture
+21:10;Rapport de sécurité;Fuite d'eau Pomperie
+21:20;Alerte 10 : SST;Blessure au doigt de Christophe Papavoine
+21:30;Sortie d'une personne;Jordi Paumier
+22:05;Retour de ronde;Circuit Fermeture
+22:10;Livraison Azote;Entrée Air Products
+22:15;Appel à l'astreinte sur demande d'un service;Appel à Stéphane Louet sur demande de Loïc Lefrançois
+22:30;Test PTI CHALLANCIN;Test concluant en perte de verticalité
+08:30;Cadenas portail Pompiers
+08:52;Mise à disposition d'un mot de passe
+09:02;Contrôle prestation CHALLANCIN/VALDEPHARM/CNAPS
+09:23;Exercice POI
+09:29;Divers;Test
+09:33;Sortie d'une personne;Anne Martin
+09:41;Alarme technique;Alarme Eau Osmosée Chimie 2
+09:45;Liste ESI et SST;4 esi et 15 sst

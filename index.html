@@ -1,0 +1,889 @@
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>Titre de la page</title>
+		<meta charset="utf-8">
+		<style>
+			body{
+				background-color: white;
+				color: white;
+				font-family : "calibri";
+			}
+			header {
+			background-color: grey;
+			}
+			h1 {
+			color: white;
+			}
+			h2 {
+			background-color: white;
+			}
+			.date_heure_agent{
+				background-color: #595959;
+				font-weight: bold;
+				color: white;
+				border-radius: 70px;
+			}
+			a{
+				margin-left: 10px;
+				font-weight: bold;
+			}
+			#btn_print {
+				background-color: blue;
+				color: white;
+			}
+			#btn_evt {
+				background-color: red;
+				color: white;
+			}
+			#btn_clr {
+				background-color: purple;
+				color: white;
+			}
+			.label_eventform {
+            			display: block;
+            			margin-bottom: 5px;
+            			font-weight: bold;
+			}
+			.label_evt {
+			font-weight: light;
+        		}
+        		input[type="time"], input[type="text"], textarea, button {
+            			padding: 8px;
+            			width: auto;
+            			box-sizing: border-box;
+            			border: 1px solid #ccc;
+            			border-radius: 4px;
+        		}
+        		button {
+            			background-color: #007bff;
+            			color: white;
+            			cursor: pointer;
+            			width: auto;
+            			margin-top: 10px;
+        		}
+			.cache {
+  				display: none;
+			}
+			.cache_evt {
+				display: none;
+			}
+			.colonnes{
+			background-color:#000000;
+			border: 2px solid rgba(255,255,255,0.2);
+			border-radius: 20px;
+			padding: 20px;
+			column-count: 2;
+			width: 800px;
+			position: absolute;
+			left: 30%;
+			top: 10%;
+			}
+			.service{
+			background-color:#5B9BD5;
+			color: black;
+			width: 400px;
+			}
+			.rondes{
+			background-color:#92D050;
+			color: black;
+			width: 400px;
+			}
+			.rapport{
+			background-color:#FF0000;
+			color: white;
+			width: 400px;
+			}
+			.alerte10{
+			background-color:#FFC7CE;
+			color: #9C0006;
+			width: 400px;
+			}
+			.alarmes{
+			background-color:#C00000;
+			color: black;
+			width: 400px;
+			}
+			.mouvements{
+			background-color:#FFFF00;
+			color: black;
+			width: 400px;
+			}
+			.missions_poste{
+			background-color:#00F900;
+			color: black;
+			width: 400px;
+			}
+			.portail{
+			background-color:#548235;
+			color: white;
+			width: 400px;
+			}
+			.tests{
+			background-color:#BF8F00;
+			color: white;
+			width: 400px;
+			}
+			.appels{
+			background-color:#DDEBF7;
+			color: black;
+			width: 400px;
+			}
+			.desigo{
+			background-color:#FFCC66;
+			color: black;
+			width: 400px;
+			}
+			.ge{
+			background-color:#FFE0C1;
+			color: black;
+			width: 400px;
+			}
+			.missions_diverses{
+			background-color:#BA8CDC;
+			color: black;
+			width: 400px;
+			}
+			.controle{
+			background-color:#33CCCC;
+			color: black;
+			width: 400px;
+			}
+			.divers{
+			background-color:#A6A6A6;
+			color: black;
+			width: 400px;
+			}
+			@media print {
+  				.no-print {
+    				display: none !important;
+ 				}
+				-webkit-print-color-adjust: exact !important;
+				color-adjust: exact !important;
+			}
+					#preview {
+    		padding: 10px;
+		}
+
+		.line-container {
+    		border: 1px solid #333;
+    		padding: 10px;
+    		margin-bottom: 15px;
+    		width: 99%;
+    		overflow-wrap: break-word;
+		}
+		.status-prisedeservice {
+    		background-color: #5B9BD5;
+    		color: black;
+		}
+		.status-vérificationprisedeservice {
+    		background-color: #5B9BD5;
+    		color: black;
+		}
+		.status-transferttéléphone10 {
+    		background-color: #5B9BD5;
+    		color: black;
+		}
+		.status-findeservice {
+    		background-color: #5B9BD5;
+    		color: black;
+		}
+		.status-départderonde {
+    		background-color: #92D050;
+    		color: black;
+		}
+		.status-retourderonde {
+    		background-color: #92D050;
+    		color: black;
+		}
+		.status-vérificationdesmoyensdesecours {
+    		background-color: #92D050;
+    		color: black;
+		}
+		.status-rondeécourtéeouautresproblèmes {
+    		background-color: #92D050;
+    		color: black;
+		}
+		.status-rondepermisdefeu {
+    		background-color: #92D050;
+    		color: black;
+		}
+		.status-contrôlepoteauxindicateursdevannes {
+    		background-color: #92D050;
+    		color: black;
+		}
+		.status-rapportdesécurité {
+    		background-color: #FF0000;
+    		color: white;
+		}
+		.status-rapportdesécuritésoldé {
+    		background-color: #FF0000;
+    		color: #00F900;
+		}
+		.status-alerte10incendiepollutionfuite {
+    		background-color: #FFC7CE;
+    		color: #9C0006;
+		}
+		.status-alerte10sst{
+    		background-color: #FFC7CE;
+    		color: #9C0006;
+		}
+		.status-alarmemysirius {
+    		background-color: #C00000;
+    		color: black;
+		}
+		.status-alarmepti {
+    		background-color: #C00000;
+    		color: black;
+		}
+		.status-alarmetechnique {
+    		background-color: #C00000;
+    		color: black;
+		}
+		.status-sortiedunepersonne {
+    		background-color: #FFFF00;
+    		color: black;
+		}
+		.status-entréedepersonnessursitehorsheuresouvrées {
+    		background-color: #FFFF00;
+    		color: black;
+		}
+		.status-listeesietsst {
+    		background-color: #00F900;
+    		color: black;
+		}
+		.status-livraisonazote {
+    		background-color: #00F900;
+    		color: black;
+		}
+		.status-ouvertureduportail {
+    		background-color: #548235;
+    		color: white;
+		}
+		.status-fermetureduportail {
+    		background-color: #548235;
+    		color: white;
+		}
+		.status-panneportaildentrée {
+    		background-color: #548235;
+    		color: white;
+		}
+		.status-testesi {
+    		background-color: #BF8F00;
+    		color: black;
+		}
+		.status-testmiseenrétention {
+    		background-color: #BF8F00;
+    		color: black;
+		}
+		.status-testptichallancin {
+    		background-color: #BF8F00;
+    		color: black;
+		}
+		.status-appelàlastreintesurdemandedunservice {
+    		background-color: #DDEBF7;
+    		color: black;
+		}
+		.status-appelastreinteneigeverglas {
+    		background-color: #DDEBF7;
+    		color: black;
+		}
+		.status-appelastreintepoi {
+    		background-color: #DDEBF7;
+    		color: black;
+		}
+		.status-miseenhorsservicedezones {
+    		background-color: #FFCC66;
+    		color: black;
+		}
+		.status-miseenmarchemanueldesgroupesélectrogènes {
+    		background-color: #FFE0C1;
+    		color: black;
+		}
+		.status-alertetéléphoniqueorage {
+    		background-color: #FFE0C1;
+    		color: black;
+		}
+		.status-cadenasportailpompiers {
+    		background-color: #BA8CDC;
+    		color: black;
+		}
+		.status-miseàdispositiondunmotdepasse {
+    		background-color: #BA8CDC;
+    		color: black;
+		}
+		.status-ouverturedeporte {
+    		background-color: #BA8CDC;
+    		color: black;
+		}
+		.status-panneascenseuroumonte-charge {
+    		background-color: #BA8CDC;
+    		color: black;
+		}
+		.status-missionparticulière {
+    		background-color: #BA8CDC;
+    		color: black;
+		}
+		.status-contrôleprestationchallancinvaldepharmcnaps {
+    		background-color: #33CCCC;
+    		color: black;
+		}
+		.status-exercicepoi {
+    		background-color: #33CCCC;
+    		color: black;
+		}
+		.status-divers {
+    		background-color: #A6A6A6;
+    		color: black;
+		}
+		.status-fildeleau {
+    		background-color: #A6A6A6;
+    		color: black;
+		}
+		#toast-container {
+  		position: fixed;
+  		bottom: 25px;
+  		right: 25px;
+  		z-index: 9999;
+  		display: flex;
+  		flex-direction: column;
+  		gap: 10px;
+		}
+		.toast {
+  		min-width: 250px;
+  		background-color: #D4EDDA;
+  		color: #155724;
+  		border: 1px solid #C3E6CB;
+  		border-radius: 6px;
+  		padding: 10px 15px;
+  		font-weight: bold;
+  		box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+  		opacity: 0;
+  		transform: translateY(20px);
+  		transition: opacity 0.4s ease, transform 0.4s ease;
+		}
+		.toast.visible {
+  		opacity: 1;
+  		transform: translateY(0);
+		}
+		.toast.erreur {
+  		background-color: #F8D7DA;
+  		color: #721C24;
+  		border: 1px solid #F5C6CB;
+		}
+
+
+		</style>
+	</head>
+	<body onload="maFonctionAuChargement()">
+	
+	<header>
+		<h1 style="background-color: #C00000;border-radius: 70px;text-align: right;">SYNTHÈSE ANIKIT &nbsp</h1>
+		
+		<h2 style="background-color: white;border-radius: 100px;"><img src="CPS.png" style="margin-left: 50px;height: 75px;width= auto;"><img src="Fareva.png" style="float: right;margin-right: 50px;height: 75px;width= auto;"></h2>
+		
+		<p class="date_heure_agent"><a>Date : </a><input type="date" id="date" name="date" required></p>
+
+		<p class="date_heure_agent"><a>Horaire : </a><select name="horaires" id="horaire-select"><option value="">--SÉLECTION--</option><option value="19">19h30-07h30</option></select></p>
+
+		<p class="date_heure_agent"><a>Agent en poste : </a><select name="agents" id="agent-select"><option value="">--SÉLECTION--</option><option value="AP">Arnaud Pujol</option><option value="MA">Mohamed Aouane</option><option value="JA">Julien Aublé</option><option value="SA">Saïd Assabbane</option><option value="SO">Stéphane Ouin</option><option value="PC">Paul Casorla</option></select></p>
+
+
+
+		<button id="btn_print" class="no-print" onclick="window.print()">PRINT</button><button id="btn_evt" class="no-print" onclick="toggleAffichage('eventForm')">+/-</button><button id="btn-effacer" class="no-print">CLEAR</button>
+
+
+
+
+
+
+
+
+
+    <form id="eventForm" class="no-print">
+	<div>
+            <label class="label_eventform" for="heure">Heure :</label>
+            <input type="time" id="heure" name="heure" required>
+        </div>
+
+        <div>
+            <label class="label_eventform" for="evenement">Événement :</label>
+            <input type="text" id="evenement" name="evenement" required>
+	    <button id="btn_show" class="no-print" onclick="toggleAffichage('cache_evt')">SÉLECTION</button>
+        </div>
+
+        <div>
+            <label class="label_eventform" for="remarque">Remarque :</label>
+            <textarea id="remarque" name="remarque" rows="3"></textarea>
+        </div>
+
+        <button type="submit">Enregistrer l'événement</button>
+    </form>
+	
+	
+	<hr>
+	</header>
+	
+	
+	</br>
+	<div id="preview"></div>
+	
+	
+	
+<div class="no-print">	
+
+<div id="cache_evt" class="cache_evt">
+
+<div class="colonnes">
+
+<div class="service">
+    <div class="div1"><a>SERVICE</a></div>
+    <div class="div2"><input type="radio" name="evt" id="Prise de service" onchange="choix()"/><label for="Prise de service">Prise de service</label></div>
+    <div class="div3"><input type="radio" name="evt" id="Vérification prise de poste" onchange="choix()"/><label class="label_evt" for="Vérification prise de poste">Vérification prise de poste</label></div>
+    <div class="div4"><input type="radio" name="evt" id="Fin de service" onchange="choix()"/><label class="label_evt" for="Fin de service">Fin de service</label></div>
+    <div class="div5"><input type="radio" name="evt" id="Transfert Téléphone 10" onchange="choix()"/><label class="label_evt" for="Transfert Téléphone 10">Transfert Téléphone 10</label></div>
+</div>
+
+<div class="rondes">
+    <div class="div1"><a>RONDES</a></div>
+    <div class="div2"><input type="radio" name="evt" id="Départ en ronde" onchange="choix()"/><label class="label_evt" for="Départ en ronde">Départ en ronde</label></div>
+    <div class="div3"><input type="radio" name="evt" id="Retour de ronde" onchange="choix()"/><label class="label_evt" for="Retour de ronde">Retour de ronde</label></div>
+    <div class="div4"><input type="radio" name="evt" id="Vérification des moyens de secours" onchange="choix()"/><label for="Vérification des moyens de secours">Vérification des moyens de secours</label></div>
+    <div class="div5"><input type="radio" name="evt" id="Ronde écourtée ou autres problèmes" onchange="choix()"/><label for="Ronde écourtée ou autres problèmes">Ronde écourtée ou autres problèmes</label></div>
+    <div class="div6"><input type="radio" name="evt" id="Ronde permis de feu" onchange="choix()"/><label for="Ronde permis de feu">Ronde permis de feu</label></div>
+    <div class="div7"><input type="radio" name="evt" id="Contrôle poteaux indicateurs de vannes" onchange="choix()"/><label for="Contrôle poteaux indicateurs de vannes">Contrôle poteaux indicateurs de vannes</label></div>
+</div>
+
+<div class="rapport">
+    <div class="div1"><a>RAPPORT DE SÉCURITÉ</a></div>
+    <div class="div2"><input type="radio" name="evt" id="Rapport de sécurité" onchange="choix()"/><label for="Rapport de sécurité">Rapport de sécurité</label></div>
+    <div class="div3"><input type="radio" name="evt" id="Rapport de sécurité soldé" onchange="choix()"/><label for="Rapport de sécurité soldé">Rapport de sécurité soldé</label></div>
+</div>
+
+<div class="alerte10">
+    <div class="div1"><a>ALERTE10</a></div>
+    <div class="div2"><input type="radio" name="evt" id="Alerte 10 : incendie, pollution, fuite,..." onchange="choix()"/><label for="Alerte 10 : incendie, pollution, fuite,...">Alerte 10 : incendie, pollution, fuite,...</label></div>
+    <div class="div3"><input type="radio" name="evt" id="Alerte 10 : SST" onchange="choix()"/><label for="Alerte 10 : SST">Alerte 10 : SST</label></div>
+</div>
+
+<div class="alarmes">
+    <div class="div1"><a>ALARMES</a></div>
+    <div class="div2"><input type="radio" name="evt" id="Alarme MySirius" onchange="choix()"/><label for="Alarme MySirius">Alarme MySirius</label></div>
+    <div class="div3"><input type="radio" name="evt" id="Alarme PTI" onchange="choix()"/><label for="Alarme PTI">Alarme PTI</label></div>
+    <div class="div4"><input type="radio" name="evt" id="Alarme technique" onchange="choix()"/><label for="Alarme technique">Alarme technique</label></div>
+</div>
+
+<div class="mouvements">
+    <div class="div1"><a>MOUVEMENTS</a></div>
+    <div class="div2"><input type="radio" name="evt" id="Sortie d'une personne" onchange="choix()"/><label for="Sortie d'une personne">Sortie d'une personne</label></div>
+    <div class="div3"><input type="radio" name="evt" id="Entrée de personnes sur site hors heures ouvrées" onchange="choix()"/><label for="Entrée de personnes sur site hors heures ouvrées">Entrée de personnes sur site hors heures ouvrées</label></div>
+</div>
+
+<div class="missions_poste">
+    <div class="div1"><a>MISSIONS AU POSTE</a></div>
+    <div class="div2"><input type="radio" name="evt" id="Liste ESI et SST" onchange="choix()"/><label for="Liste ESI et SST">Liste ESI et SST</label></div>
+    <div class="div3"><input type="radio" name="evt" id="Livraison Azote" onchange="choix()"/><label for="Livraison Azote">Livraison Azote</label></div>
+</div>
+
+<div class="portail">
+    <div class="div1"><a>PORTAIL</a></div>
+    <div class="div2"><input type="radio" name="evt" id="Ouverture du portail" onchange="choix()"/><label for="Ouverture du portail">Ouverture du portail</label></div>
+    <div class="div3"><input type="radio" name="evt" id="Fermeture du portail" onchange="choix()"/><label for="Fermeture du portail">Fermeture du portail</label></div>
+    <div class="div4"><input type="radio" name="evt" id="Panne portail d'entrée" onchange="choix()"/><label for="Panne portail d'entrée">Panne portail d'entrée</label></div>
+</div>
+
+<div class="tests">
+    <div class="div1"><a>TESTS</a></div>
+    <div class="div2"><input type="radio" name="evt" id="Test ESI" onchange="choix()"/><label for="Test ESI">Test ESI</label></div>
+    <div class="div3"><input type="radio" name="evt" id="Test Mise en rétention" onchange="choix()"/><label for="Test Mise en rétention">Test Mise en rétention</label></div>
+    <div class="div4"><input type="radio" name="evt" id="Test PTI CHALLANCIN" onchange="choix()"/><label for="Test PTI CHALLANCIN">Test PTI CHALLANCIN</label></div>
+</div>
+
+<div class="appels">
+    <div class="div1"><a>APPELS</a></div>
+    <div class="div2"><input type="radio" name="evt" id="Appel à l'astreinte sur demande d'un service" onchange="choix()"/><label for="Appel à l'astreinte sur demande d'un service">Appel à l'astreinte sur demande d'un service</label></div>
+    <div class="div3"><input type="radio" name="evt" id="Appel astreinte neige / verglas" onchange="choix()"/><label for="Appel astreinte neige / verglas">Appel astreinte neige / verglas</label></div>
+    <div class="div4"><input type="radio" name="evt" id="Appel astreinte POI" onchange="choix()"/><label for="Appel astreinte POI">Appel astreinte POI</label></div>
+</div>
+
+<div class="desigo">
+    <div class="div1"><a>DESIGO</a></div>
+    <div class="div2"><input type="radio" name="evt" id="Mise en/hors service de zones" onchange="choix()"/><label for="Mise en/hors service de zones">Mise en/hors service de zones</label></div>
+</div>
+
+<div class="ge">
+    <div class="div1"><a>GROUPES ÉLECTROGÈNES</a></div>
+    <div class="div2"><input type="radio" name="evt" id="Mise en marche manuel des groupes électrogènes" onchange="choix()"/><label for="Mise en marche manuel des groupes électrogènes">Mise en marche manuel des groupes électrogènes</label></div>
+    <div class="div3"><input type="radio" name="evt" id="Alerte téléphonique ORAGE" onchange="choix()"/><label for="Alerte téléphonique ORAGE">Alerte téléphonique ORAGE</label></div>
+</div>
+
+<div class="missions_diverses">
+    <div class="div1"><a>MISSIONS DIVERSES</a></div>
+    <div class="div2"><input type="radio" name="evt" id="Cadenas portail Pompiers" onchange="choix()"/><label for="Cadenas portail Pompiers">Cadenas portail Pompiers</label></div>
+    <div class="div3"><input type="radio" name="evt" id="Mise à disposition d'un mot de passe" onchange="choix()"/><label for="Mise à disposition d'un mot de passe">Mise à disposition d'un mot de passe</label></div>
+    <div class="div4"><input type="radio" name="evt" id="Ouverture de porte" onchange="choix()"/><label for="Ouverture de porte">Ouverture de porte</label></div>
+    <div class="div5"><input type="radio" name="evt" id="Panne ascenseur ou monte-charge" onchange="choix()"/><label for="Panne ascenseur ou monte-charge">Panne ascenseur ou monte-charge</label></div>
+    <div class="div6"><input type="radio" name="evt" id="Mission particulière" onchange="choix()"/><label for="Mission particulière">Mission particulière</label></div>
+</div>
+
+<div class="controle">
+    <div class="div1"><a>CONTRÔLE DES AGENTS</a></div>
+    <div class="div2"><input type="radio" name="evt" id="Contrôle prestation CHALLANCIN/VALDEPHARM/CNAPS" onchange="choix()"/><label for="Contrôle prestation CHALLANCIN/VALDEPHARM/CNAPS">Contrôle prestation CHALLANCIN/VALDEPHARM/CNAPS</label></div>
+    <div class="div3"><input type="radio" name="evt" id="Exercice POI" onchange="choix()"/><label for="Exercice POI">Exercice POI</label></div>
+</div>
+
+<div class="divers">
+    <div class="div1"><a>DIVERS</a></div>
+    <div class="div2"><input type="radio" name="evt" id="Divers" onchange="choix()"/><label for="Divers">Divers</label></div>
+    <div class="div3"><input type="radio" name="evt" id="Fil de l'eau" onchange="choix()"/><label for="Fil de l'eau">Fil de l'eau</label></div>
+</div>
+
+<hr>
+
+<h3>Votre choix :</h3>
+<p id="resultat">Aucun choix sélectionné pour l'instant.</p>
+<button id="btn_valide" class="no-print" onclick="selection_evt()">OK</button>
+
+</div>
+</div>  
+</div>
+
+<div id="listeEvenements">
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div id="toast-container" class="no-print"></div>
+
+
+	</body>
+	
+	<script>
+
+
+
+
+
+
+		function maFonctionAuChargement() {
+		var element = eventForm
+		element.style.display = 'none';
+        	}
+
+
+
+
+
+
+
+		function toggleAffichage(idElement) {
+  		// 1. Récupérer l'élément par son ID
+ 		 var element = document.getElementById(idElement);
+
+  		// 2. Vérifier l'état actuel de la propriété 'display'
+  		if (element.style.display === 'none') {
+   		 // Si l'élément est caché, l'afficher
+ 		   element.style.display = 'block'; // Ou 'flex', 'inline-block', selon le type d'élément
+		  } else {
+		    // Si l'élément est visible, le cacher
+ 		   element.style.display = 'none';
+		  }
+		}
+
+
+
+
+
+
+
+
+
+
+
+		function toggleAffichage(idElement) {
+		// 1. Récupérer l'élément par son ID
+		var element = document.getElementById(idElement);
+
+		// 2. Vérifier l'état actuel de la propriété 'display'
+		if (element.style.display === 'none') {
+		// Si l'élément est caché, l'afficher
+		element.style.display = 'block'; // Ou 'flex', 'inline-block', selon le type d'élément
+		} else {
+		// Si l'élément est visible, le cacher
+		element.style.display = 'none';
+		}
+		}
+
+
+
+
+		function choix() {
+		const radios = document.getElementsByName('evt');
+		let valeurChoisie = 'Aucun choix sélectionné.';
+		for (let i = 0; i < radios.length; i++) {
+		if (radios[i].checked) {
+		valeurChoisie = radios[i].id;
+		break;
+		}
+		}
+		document.getElementById('resultat').textContent = valeurChoisie;
+		}
+		
+		function selection_evt() {
+		const radios = document.getElementsByName('evt');
+		let valeurChoisie = 'Aucun choix sélectionné.';
+		for (let i = 0; i < radios.length; i++) {
+		if (radios[i].checked) {
+		valeurChoisie = radios[i].id;
+		break;
+		}
+		}
+		document.getElementById('evenement').value = valeurChoisie;
+		toggleAffichage('cache_evt');
+		}
+
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+
+
+
+
+
+
+
+		const date = document.getElementById('date');
+    
+		// 1. Sauvegarder la valeur dans localStorage à chaque changement
+		date.addEventListener('change', function() {
+        localStorage.setItem('valeurSelectDate', this.value);
+		});
+
+		// 2. Appliquer la valeur stockée au chargement de la page
+		window.addEventListener('load', function() {
+        const valeurDate = localStorage.getItem('valeurSelectDate');
+        
+        if (valeurDate) {
+            date.value = valeurDate;
+        }
+		});
+
+
+		
+		
+		
+		const horaire_select = document.getElementById('horaire-select');
+    
+		// 1. Sauvegarder la valeur dans localStorage à chaque changement
+		horaire_select.addEventListener('change', function() {
+        localStorage.setItem('valeurSelectHoraire', this.value);
+		});
+
+		// 2. Appliquer la valeur stockée au chargement de la page
+		window.addEventListener('load', function() {
+        const valeurHoraire = localStorage.getItem('valeurSelectHoraire');
+        
+        if (valeurHoraire) {
+            horaire_select.value = valeurHoraire;
+        }
+		});
+
+
+		
+		
+		
+		const agent_select = document.getElementById('agent-select');
+    
+		// 1. Sauvegarder la valeur dans localStorage à chaque changement
+		agent_select.addEventListener('change', function() {
+        localStorage.setItem('valeurSelectAgent', this.value);
+		});
+
+		// 2. Appliquer la valeur stockée au chargement de la page
+		window.addEventListener('load', function() {
+        const valeurAgent = localStorage.getItem('valeurSelectAgent');
+        
+        if (valeurAgent) {
+            agent_select.value = valeurAgent;
+        }
+		});
+
+
+
+
+
+
+		// ✅ Envoi du formulaire d’ajout
+		document.getElementById('eventForm').addEventListener('submit', async (e) => {
+  		e.preventDefault();
+
+  		const formData = new FormData(e.target);
+  		const res = await fetch('enregistrer.php', {
+    		method: 'POST',
+    		body: formData
+  		});
+
+  		const text = await res.text();
+
+  		if (res.ok) {
+    		afficherMessage("✅ Événement enregistré avec succès !");
+    		chargerPreview();
+    		e.target.reset();
+  		} else {
+    		afficherMessage("❌ Erreur lors de l'enregistrement : " + text, 'erreur');
+  		}
+		});
+
+
+
+
+
+
+
+
+
+
+
+    		// ❌ Effacer le fichier
+		document.getElementById('btn-effacer').addEventListener('click', async () => {
+  		if (!confirm('⚠️ Êtes-vous sûr de vouloir effacer tout le contenu du fichier ?')) return;
+
+  		const res = await fetch('effacer.php', { method: 'POST' });
+  		const text = await res.text();
+
+  		if (res.ok) {
+    		afficherMessage("🗑️ Fichier effacé avec succès !");
+    		chargerPreview();
+  		} else {
+    		afficherMessage("❌ Erreur lors de la suppression : " + text, 'erreur');
+  		}
+		});
+
+
+
+
+
+
+
+
+
+
+
+		// 🔁 Fonction pour charger et afficher le contenu du fichier dans #preview
+		async function chargerPreview() {
+  		const preview = document.getElementById('preview');
+  		const cheminFichier = './evenements.txt';
+
+  		try {
+    		const response = await fetch(cheminFichier + '?t=' + new Date().getTime()); // éviter le cache navigateur
+    		if (!response.ok) throw new Error("Fichier introuvable");
+    		const textData = await response.text();
+
+    		const lines = textData.split('\n').filter(line => line.trim() !== '');
+    		const htmlContent = lines.map(line => {
+      		const infoParts = line.split(';');
+      		let status = infoParts[1] ? infoParts[1].trim().toLowerCase() : 'default';
+      		status = status.replace(/[\s'/:,.]/g, '');
+      		const formattedLine = line.replace(/;/g, '<br>');
+      		return `<div class="line-container status-${status}">${formattedLine}</div>`;
+    		}).join('');
+
+    		preview.innerHTML = htmlContent;
+  		} catch (error) {
+    		console.error('Erreur lors du chargement du fichier :', error);
+    		preview.textContent = "⚠️ Impossible de charger le fichier.";
+  		}
+		}
+
+		// 🔹 Charger la preview au démarrage
+		window.addEventListener('load', chargerPreview);
+
+
+
+
+ 
+
+
+
+		// 💬 Affiche un "toast" (notification flottante)
+		function afficherMessage(texte, type = 'succes') {
+  		const container = document.getElementById('toast-container');
+
+  		// Crée le toast
+  		const toast = document.createElement('div');
+  		toast.classList.add('toast');
+  		if (type === 'erreur') toast.classList.add('erreur');
+  		toast.textContent = texte;
+
+  		// Ajoute au container
+  		container.appendChild(toast);
+
+  		// Animation d’apparition
+  		requestAnimationFrame(() => {
+    		toast.classList.add('visible');
+  		});
+
+  		// Disparition automatique après 3 secondes
+  		setTimeout(() => {
+    		toast.classList.remove('visible');
+    		setTimeout(() => toast.remove(), 400); // attendre la fin de la transition avant suppression
+  		}, 3000);
+		}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+	
+	</script>
+</html>
